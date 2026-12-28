@@ -50,6 +50,11 @@ output "fifo_sqs_queue_arn" {
   value       = module.fifo_sqs.queue_arn
 }
 
+output "fifo_sqs_queue_arn_static" {
+  description = "The static ARN of the FIFO queue, including the .fifo suffix"
+  value       = module.fifo_sqs.queue_arn_static
+}
+
 output "fifo_sqs_queue_url" {
   description = "Same as `queue_id`: The URL for the created Amazon SQS queue"
   value       = module.fifo_sqs.queue_url
