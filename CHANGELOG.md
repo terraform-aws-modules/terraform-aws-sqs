@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.2.3](https://github.com/terraform-aws-modules/terraform-aws-sqs/compare/v5.2.2...v5.2.3) (2026-12-29)
+
+### Bug Fixes
+
+* Include the .fifo suffix in the static ARN for FIFO queues ([#88](https://github.com/terraform-aws-modules/terraform-aws-sqs/issues/88)) ([4c8d213](https://github.com/terraform-aws-modules/terraform-aws-sqs/commit/4c8d2135062ce64221f1966313ff81207592af76))
+* Update GitHub Actions and pre-commit hook versions ([#86](https://github.com/terraform-aws-modules/terraform-aws-sqs/issues/86)) ([a68b4d5](https://github.com/terraform-aws-modules/terraform-aws-sqs/commit/a68b4d515f9ccc729fb8bf84c6760c6b91302ce0))
+
 ## [5.2.2](https://github.com/terraform-aws-modules/terraform-aws-sqs/compare/v5.2.1...v5.2.2) (2026-05-29)
 
 ### Bug Fixes
