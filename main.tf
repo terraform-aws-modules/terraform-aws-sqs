@@ -24,7 +24,7 @@ locals {
 
 locals {
   name        = try(trimsuffix(var.name, ".fifo"), "")
-  static_name = var.fifo_queue ? var.name : local.name
+  static_name = var.fifo_queue ? "${local.name}.fifo" : local.name
 }
 
 resource "aws_sqs_queue" "this" {
@@ -41,7 +41,7 @@ resource "aws_sqs_queue" "this" {
   kms_master_key_id                 = var.kms_master_key_id
   max_message_size                  = var.max_message_size
   message_retention_seconds         = var.message_retention_seconds
-  name                              = var.use_name_prefix ? null : (var.fifo_queue ? "${local.name}.fifo" : local.name)
+  name                              = var.use_name_prefix ? null : local.static_name
   name_prefix                       = var.use_name_prefix ? "${local.name}-" : null
   receive_wait_time_seconds         = var.receive_wait_time_seconds
   sqs_managed_sse_enabled           = var.kms_master_key_id != null ? null : var.sqs_managed_sse_enabled
